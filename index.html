@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 WALLS // PHONE</title>
+    <style>
+        :root {
+            --bg-void: #03060c;
+            --phone-frame: #08101e;
+            --screen-bg: #070e1a;
+            --card-bg: #0e1a2e;
+            --card-elevated: #152642;
+            --border-dim: rgba(110, 152, 209, 0.22);
+            --border-glow: rgba(145, 188, 245, 0.55);
+            --text-main: #eef4fc;
+            --text-sub: #8ea9cc;
+            --err: #e07a90;
+            --ok: #7fd1b9;
+            --wa-accent: #4cc38a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 50% 15%, rgba(36, 76, 130, 0.32) 0%, transparent 55%),
+                radial-gradient(circle at 80% 85%, rgba(16, 35, 64, 0.45) 0%, transparent 50%),
+                var(--bg-void);
+            color: var(--text-main);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+        }
+
+        .phone-shell {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            height: 760px;
+            max-height: 94vh;
+            background: linear-gradient(175deg, rgba(12, 22, 40, 0.98) 0%, rgba(5, 10, 18, 0.99) 100%);
+            border: 2px solid var(--border-glow);
+            border-radius: 38px;
+            box-shadow:
+                0 0 0 6px rgba(8, 15, 28, 0.9),
+                0 28px 75px rgba(0, 0, 0, 0.92),
+                0 0 50px rgba(40, 82, 138, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .phone-shell::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.015) 0px,
+                rgba(255, 255, 255, 0.015) 1px,
+                transparent 1px,
+                transparent 4px
+            );
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        .status-bar {
+            height: 36px;
+            padding: 0 20px;
+            background: rgba(4, 8, 15, 0.95);
+            border-bottom: 1px solid var(--border-dim);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--text-sub);
+            z-index: 15;
+            flex-shrink: 0;
+        }
+
+        .notch-pill {
+            width: 84px;
+            height: 16px;
+            border-radius: 999px;
+            background: #020408;
+            border: 1px solid var(--border-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .cam-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #2c4c78;
+        }
+
+        /* Lock Screen */
+        #phone-lock {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 28px 22px 24px;
+            background:
+                radial-gradient(circle at 50% 20%, rgba(42, 88, 150, 0.24) 0%, transparent 55%),
+                var(--screen-bg);
+            z-index: 5;
+        }
+
+        .lock-header {
+            text-align: center;
+        }
+
+        .lock-chip {
+            display: inline-block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--text-sub);
+            border: 1px solid var(--border-dim);
+            background: rgba(14, 26, 46, 0.7);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .lock-title {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+        }
+
+        .lock-sub {
+            margin: 6px 0 0;
+            font-size: 11px;
+            color: var(--text-sub);
+        }
+
+        .code-display-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 14px 0;
+        }
+
+        .code-box {
+            width: 100%;
+            max-width: 270px;
+            padding: 10px 12px;
+            text-align: center;
+            font-family: inherit;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: #ffffff;
+            background: #04070e;
+            border: 1px solid var(--border-glow);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .err-line {
+            min-height: 18px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--err);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(6px); }
+            50% { transform: translateX(-6px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .shake {
+            animation: shake 0.3s ease;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 270px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .key-btn {
+            height: 50px;
+            border-radius: 10px;
+            border: 1px solid var(--border-dim);
+            background: rgba(14, 26, 46, 0.85);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .key-btn:hover {
+            border-color: var(--border-glow);
+            background: rgba(24, 45, 78, 0.95);
+        }
+
+        .key-btn:active {
+            transform: scale(0.96);
+        }
+
+        .key-action {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--text-sub);
+        }
+
+        .btn-unlock {
+            margin: 14px auto 0;
+            width: 100%;
+            max-width: 270px;
+            padding: 11px 16px;
+            border-radius: 9px;
+            border: 1px solid var(--border-glow);
+            background: linear-gradient(180deg, #214475 0%, #142b4d 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+        }
+
+        .btn-unlock:hover {
+            background: linear-gradient(180deg, #2d5a99 0%, #1a3761 100%);
+        }
+
+        /* Home Screen */
+        #phone-home {
+            display: none;
+            flex: 1;
+            position: relative;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px 18px 16px;
+            background:
+                radial-gradient(circle at 25% 18%, rgba(44, 92, 156, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 85% 75%, rgba(20, 44, 78, 0.35) 0%, transparent 55%),
+                var(--screen-bg);
+            z-index: 5;
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Top Banner Notification */
+        .notif-banner {
+            position: relative;
+            top: -120px;
+            opacity: 0;
+            background: rgba(14, 27, 48, 0.97);
+            border: 1px solid var(--border-glow);
+            border-radius: 14px;
+            padding: 11px 13px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
+            cursor: pointer;
+            transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+            z-index: 20;
+        }
+
+        .notif-banner.show {
+            top: 0;
+            opacity: 1;
+        }
+
+        .notif-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: var(--wa-accent);
+            margin-bottom: 4px;
+        }
+
+        .notif-sender {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .notif-preview {
+            font-size: 11px;
+            color: var(--text-sub);
+            margin-top: 2px;
+        }
+
+        /* App Grid */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px 10px;
+            margin-top: 10px;
+        }
+
+        .app-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .app-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            border: 1px solid var(--border-dim);
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .app-item:hover .app-icon {
+            transform: translateY(-2px);
+            border-color: var(--border-glow);
+        }
+
+        .app-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: #23885d;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-badge.visible {
+            display: flex;
+        }
+
+        .app-label {
+            font-size: 11px;
+            color: var(--text-main);
+            letter-spacing: 0.4px;
+        }
+
+        /* Pure Geometric Icon Marks */
+        .ico-wa {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--wa-accent);
+            position: relative;
+        }
+
+        .ico-wa::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background: var(--wa-accent);
+            clip-path: polygon(0 100%, 100% 0, 100% 100%);
+        }
+
+        .ico-msg {
+            width: 24px;
+            height: 18px;
+            border-radius: 4px;
+            border: 2px solid #9bc2f5;
+        }
+
+        .ico-cam {
+            width: 26px;
+            height: 18px;
+            border-radius: 4px;
+            border: 2px solid #9bc2f5;
+            position: relative;
+        }
+
+        .ico-cam::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 2px solid #9bc2f5;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .ico-gal {
+            width: 24px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid #9bc2f5;
+            background: linear-gradient(135deg, transparent 45%, rgba(155, 194, 245, 0.35) 45%);
+        }
+
+        .ico-set {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2.5px dashed #9bc2f5;
+        }
+
+        .ico-note {
+            width: 20px;
+            height: 24px;
+            border-radius: 3px;
+            border: 2px solid #9bc2f5;
+            box-shadow: inset 0 -6px 0 rgba(155, 194, 245, 0.25);
+        }
+
+        /* Dock */
+        .dock {
+            background: rgba(12, 23, 42, 0.9);
+            border: 1px solid var(--border-dim);
+            border-radius: 18px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        /* WhatsApp Chat View */
+        #wa-chat-view {
+            display: none;
+            position: absolute;
+            inset: 36px 0 0 0;
+            background: #060c17;
+            z-index: 25;
+            flex-direction: column;
+        }
+
+        #wa-chat-view.active {
+            display: flex;
+        }
+
+        .wa-header {
+            height: 52px;
+            padding: 0 14px;
+            background: #0c182b;
+            border-bottom: 1px solid var(--border-dim);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .wa-peer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wa-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #162a47;
+            border: 1px solid var(--border-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .wa-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .wa-status {
+            font-size: 10px;
+            color: var(--wa-accent);
+            letter-spacing: 0.8px;
+        }
+
+        .btn-back {
+            font-family: inherit;
+            font-size: 11px;
+            color: var(--text-main);
+            background: rgba(21, 38, 66, 0.85);
+            border: 1px solid var(--border-dim);
+            border-radius: 6px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .wa-messages {
+            flex: 1;
+            padding: 16px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background:
+                radial-gradient(circle at 50% 30%, rgba(28, 56, 96, 0.16) 0%, transparent 65%),
+                #060c17;
+        }
+
+        .msg-bubble {
+            max-width: 84%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-dim);
+            border-radius: 12px;
+            padding: 11px 13px;
+            align-self: flex-start;
+        }
+
+        .msg-code-num {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #ffffff;
+        }
+
+        .msg-time {
+            margin-top: 5px;
+            font-size: 10px;
+            color: var(--text-sub);
+            text-align: right;
+        }
+
+        .photo-card {
+            width: 215px;
+            background: #091221;
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            overflow: hidden;
+            align-self: flex-start;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .photo-frame {
+            height: 145px;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(62, 118, 194, 0.25) 0%, transparent 65%),
+                linear-gradient(160deg, #0c1a30 0%, #050a14 100%);
+            border-bottom: 1px solid var(--border-dim);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+        }
+
+        .photo-tag {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--text-sub);
+        }
+
+        .photo-word {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffffff;
+            border: 1px dashed var(--border-glow);
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: rgba(4, 8, 16, 0.75);
+        }
+
+        .photo-meta {
+            padding: 8px 11px;
+            font-size: 10px;
+            color: var(--text-sub);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Mini Info Toast for other apps */
+        .mini-toast {
+            position: absolute;
+            bottom: 78px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 29, 52, 0.96);
+            border: 1px solid var(--border-glow);
+            color: var(--text-main);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            letter-spacing: 0.8px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 22;
+            white-space: nowrap;
+        }
+
+        .mini-toast.show {
+            opacity: 1;
+        }
+
+        .home-bar {
+            height: 26px;
+            background: rgba(4, 8, 15, 0.95);
+            border-top: 1px solid var(--border-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-shrink: 0;
+            z-index: 15;
+        }
+
+        .home-pill {
+            width: 110px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(155, 194, 245, 0.45);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<main class="phone-shell">
+    <header class="status-bar">
+        <span id="clock-txt">04:04</span>
+        <div class="notch-pill">
+            <span class="cam-dot"></span>
+        </div>
+        <span>404 // LTE</span>
+    </header>
+
+    <!-- Lock Screen -->
+    <section id="phone-lock">
+        <div class="lock-header">
+            <div class="lock-chip">DEVICE LOCKED</div>
+            <h1 class="lock-title">ENTER PASSCODE</h1>
+            <p class="lock-sub">WALL KEY CODE REQUIRED</p>
+        </div>
+
+        <div class="code-display-wrap">
+            <div class="code-box" id="code-display"></div>
+            <div class="err-line" id="err-line"></div>
+        </div>
+
+        <div>
+            <div class="keypad">
+                <button type="button" class="key-btn" onclick="pressDigit('1')">1</button>
+                <button type="button" class="key-btn" onclick="pressDigit('2')">2</button>
+                <button type="button" class="key-btn" onclick="pressDigit('3')">3</button>
+                <button type="button" class="key-btn" onclick="pressDigit('4')">4</button>
+                <button type="button" class="key-btn" onclick="pressDigit('5')">5</button>
+                <button type="button" class="key-btn" onclick="pressDigit('6')">6</button>
+                <button type="button" class="key-btn" onclick="pressDigit('7')">7</button>
+                <button type="button" class="key-btn" onclick="pressDigit('8')">8</button>
+                <button type="button" class="key-btn" onclick="pressDigit('9')">9</button>
+                <button type="button" class="key-btn key-action" onclick="clearCode()">CLR</button>
+                <button type="button" class="key-btn" onclick="pressDigit('0')">0</button>
+                <button type="button" class="key-btn key-action" onclick="backspaceDigit()">DEL</button>
+            </div>
+            <button type="button" class="btn-unlock" onclick="submitCode()">UNLOCK</button>
+        </div>
+    </section>
+
+    <!-- Home Screen -->
+    <section id="phone-home">
+        <div class="notif-banner" id="wa-banner" onclick="openWhatsApp()">
+            <div class="notif-top">
+                <span>WHATSAPP</span>
+                <span>NOW</span>
+            </div>
+            <div class="notif-sender">404</div>
+            <div class="notif-preview">New message &amp; photo</div>
+        </div>
+
+        <div class="apps-grid">
+            <div class="app-item" onclick="openWhatsApp()">
+                <div class="app-icon">
+                    <span class="ico-wa"></span>
+                    <span class="app-badge" id="wa-badge">1</span>
+                </div>
+                <span class="app-label">WhatsApp</span>
+            </div>
+
+            <div class="app-item" onclick="showToast('MESSAGES // NO NEW ITEMS')">
+                <div class="app-icon">
+                    <span class="ico-msg"></span>
+                </div>
+                <span class="app-label">Messages</span>
+            </div>
+
+            <div class="app-item" onclick="showToast('CAMERA // READY')">
+                <div class="app-icon">
+                    <span class="ico-cam"></span>
+                </div>
+                <span class="app-label">Camera</span>
+            </div>
+
+            <div class="app-item" onclick="showToast('GALLERY // 0 ITEMS')">
+                <div class="app-icon">
+                    <span class="ico-gal"></span>
+                </div>
+                <span class="app-label">Gallery</span>
+            </div>
+
+            <div class="app-item" onclick="showToast('NOTES // EMPTY')">
+                <div class="app-icon">
+                    <span class="ico-note"></span>
+                </div>
+                <span class="app-label">Notes</span>
+            </div>
+
+            <div class="app-item" onclick="lockPhone()">
+                <div class="app-icon">
+                    <span class="ico-set"></span>
+                </div>
+                <span class="app-label">Lock</span>
+            </div>
+        </div>
+
+        <div class="dock">
+            <div class="app-item" onclick="openWhatsApp()">
+                <div class="app-icon">
+                    <span class="ico-wa"></span>
+                </div>
+            </div>
+            <div class="app-item" onclick="showToast('MESSAGES // NO NEW ITEMS')">
+                <div class="app-icon">
+                    <span class="ico-msg"></span>
+                </div>
+            </div>
+            <div class="app-item" onclick="showToast('CAMERA // READY')">
+                <div class="app-icon">
+                    <span class="ico-cam"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mini-toast" id="mini-toast"></div>
+    </section>
+
+    <!-- WhatsApp Chat View -->
+    <section id="wa-chat-view">
+        <div class="wa-header">
+            <div class="wa-peer">
+                <div class="wa-avatar">404</div>
+                <div>
+                    <div class="wa-name">404</div>
+                    <div class="wa-status">ONLINE</div>
+                </div>
+            </div>
+            <button type="button" class="btn-back" onclick="closeWhatsApp()">HOME</button>
+        </div>
+
+        <div class="wa-messages">
+            <div class="msg-bubble">
+                <div class="msg-code-num">36952</div>
+                <div class="msg-time">04:04</div>
+            </div>
+
+            <div class="photo-card">
+                <div class="photo-frame">
+                    <span class="photo-tag">IMAGE</span>
+                    <div class="photo-word">word</div>
+                </div>
+                <div class="photo-meta">
+                    <span>IMG_404.JPG</span>
+                    <span>04:04</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="home-bar">
+        <div class="home-pill" title="Home" onclick="goHomeOrLock()"></div>
+    </footer>
+</main>
+
+<script>
+    const PHONE_PASSCODE = '318522935';
+    let enteredCode = '';
+    let notifTimer = null;
+    let toastTimer = null;
+
+    function renderCode() {
+        document.getElementById('code-display').textContent = enteredCode;
+    }
+
+    function pressDigit(d) {
+        if (enteredCode.length >= 16) return;
+        enteredCode += d;
+        document.getElementById('err-line').textContent = '';
+        renderCode();
+    }
+
+    function backspaceDigit() {
+        enteredCode = enteredCode.slice(0, -1);
+        renderCode();
+    }
+
+    function clearCode() {
+        enteredCode = '';
+        document.getElementById('err-line').textContent = '';
+        renderCode();
+    }
+
+    function submitCode() {
+        const box = document.getElementById('code-display');
+        const err = document.getElementById('err-line');
+
+        if (enteredCode === PHONE_PASSCODE) {
+            err.textContent = '';
+            document.getElementById('phone-lock').style.display = 'none';
+            document.getElementById('phone-home').style.display = 'flex';
+            triggerIncomingNotification();
+        } else {
+            err.textContent = 'INVALID CODE';
+            box.classList.remove('shake');
+            void box.offsetWidth;
+            box.classList.add('shake');
+            enteredCode = '';
+            renderCode();
+        }
+    }
+
+    function triggerIncomingNotification() {
+        clearTimeout(notifTimer);
+        const badge = document.getElementById('wa-badge');
+        const banner = document.getElementById('wa-banner');
+        badge.classList.add('visible');
+
+        notifTimer = setTimeout(() => {
+            banner.classList.add('show');
+        }, 750);
+    }
+
+    function openWhatsApp() {
+        document.getElementById('wa-banner').classList.remove('show');
+        document.getElementById('wa-badge').classList.remove('visible');
+        document.getElementById('wa-chat-view').classList.add('active');
+    }
+
+    function closeWhatsApp() {
+        document.getElementById('wa-chat-view').classList.remove('active');
+    }
+
+    function lockPhone() {
+        clearTimeout(notifTimer);
+        closeWhatsApp();
+        document.getElementById('wa-banner').classList.remove('show');
+        document.getElementById('phone-home').style.display = 'none';
+        document.getElementById('phone-lock').style.display = 'flex';
+        clearCode();
+    }
+
+    function goHomeOrLock() {
+        const isUnlocked = document.getElementById('phone-home').style.display === 'flex';
+        if (!isUnlocked) return;
+
+        if (document.getElementById('wa-chat-view').classList.contains('active')) {
+            closeWhatsApp();
+        } else {
+            lockPhone();
+        }
+    }
+
+    function showToast(text) {
+        const toast = document.getElementById('mini-toast');
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 1600);
+    }
+
+    document.addEventListener('keydown', function (e) {
+        const lockVisible = document.getElementById('phone-lock').style.display !== 'none';
+        if (!lockVisible) return;
+
+        if (/^[0-9]$/.test(e.key)) {
+            pressDigit(e.key);
+        } else if (e.key === 'Backspace') {
+            backspaceDigit();
+        } else if (e.key === 'Enter') {
+            submitCode();
+        } else if (e.key === 'Escape') {
+            clearCode();
+        }
+    });
+</script>
+
+</body>
+</html>
